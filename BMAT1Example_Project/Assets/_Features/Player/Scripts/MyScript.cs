@@ -70,26 +70,6 @@ public class MyScript : MonoBehaviour
 
     void HandleMovement()
     {
-        /*
-        if(Input.GetKey(KeyCode.W) == true)
-        {
-            transform.Translate(new Vector3(0f, 0f, mouvementSpeed * Time.deltaTime));
-        }
-        else if (Input.GetKey(KeyCode.S) == true)
-        {
-            transform.Translate(new Vector3(0f, 0f, -mouvementSpeed * Time.deltaTime));
-        }
-        
-        if (Input.GetKey(KeyCode.A) == true)
-        {
-            transform.Translate(new Vector3(-mouvementSpeed * Time.deltaTime, 0f, 0f));
-        }
-        else if (Input.GetKey(KeyCode.D) == true)
-        {
-            transform.Translate(new Vector3(mouvementSpeed * Time.deltaTime, 0f, 0f));
-        }
-        */
-
         Vector2 mouvementDirection = Vector2.zero;
 
         if (Input.GetKey(KeyCode.W) == true)
@@ -122,13 +102,10 @@ public class MyScript : MonoBehaviour
     {
         Rigidbody rigibody = GetComponent<Rigidbody>();
 
-        if(Input.GetKeyDown(KeyCode.Space))
+        if (Input.GetKeyDown(KeyCode.Space))
         {
             rigibody.AddForce(Vector3.up * jumpAmplitude);
         }
-
-        //float myInt = -8;
-        //float result = MyCustomAbs(myInt);
     }
 
     //float MyCustomAbs(float value)
@@ -144,4 +121,4 @@ struct AttackData
     public string Name;
     public int Damages;
     public float Cooldown;
-}
+} 
