@@ -99,8 +99,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   healthPoints: 20
-  MovementSpeed: 100
+  MovementSpeed: 1.9
   AttackDamage: 10
+  AttackRange: 1.2
+  DetectionRange: 7
 --- !u!114 &7228429455545186659
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -113,6 +115,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b1e8057688960d44586155c654d68ed0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  PlayerTransform: {fileID: 0}
+  Renderer: {fileID: 124448062785785813}
+  AnimatorController: {fileID: 6294356683643213231}
+  AttackDuration: 1.2
 --- !u!1001 &2250821375188637880
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -173,5 +179,10 @@ PrefabInstance:
 --- !u!4 &124448062785785813 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2199628841774520173, guid: 61b3e3801d56a3f429556c96ea2f07d6, type: 3}
+  m_PrefabInstance: {fileID: 2250821375188637880}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &6294356683643213231 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5217009034759064855, guid: 61b3e3801d56a3f429556c96ea2f07d6, type: 3}
   m_PrefabInstance: {fileID: 2250821375188637880}
   m_PrefabAsset: {fileID: 0}

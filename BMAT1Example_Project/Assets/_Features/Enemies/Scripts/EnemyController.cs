@@ -2,9 +2,15 @@ using UnityEngine;
 
 public class EnemyController : MonoBehaviour
 {
-    public Transform PlayerTransform;
     private EnemyStats _stats;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    public Transform Renderer;
+
+    public Animator AnimatorController;
+
+    public float AttackDuration = 1.2f;
+    private float _attackCooldownDelta = 0f;
+
     void Start()
     {
         // transform        <=== this is me (as an enemy)
@@ -16,8 +22,45 @@ public class EnemyController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        Vector3 direction = PlayerTransform.position - transform.position;
+        HandleMovement();
+        HandleAttack();
+    }
 
-        transform.Translate(direction.normalized * _stats.MovementSpeed * Time.deltaTime);
+    private void HandleMovement()
+    {
+        float distanceToPlayer = Vector3.Distance(transform.position, Player.Instance.transform.position);
+
+        if (distanceToPlayer > _stats.AttackRange && distanceToPlayer < _stats.DetectionRange && _attackCooldownDelta <= 0f)
+        {
+            Vector3 direction = Player.Instance.transform.position - transform.position;
+            transform.Translate(direction.normalized * _stats.MovementSpeed * Time.deltaTime);
+
+            AnimatorController.SetBool("IsMoving", true);
+        }
+        else
+        {
+            AnimatorController.SetBool("IsMoving", false);
+        }
+
+        Renderer.LookAt(Player.Instance.transform);
+    }
+
+    private void HandleAttack()
+    {
+        float distanceToPlayer = Vector3.Distance(transform.position, Player.Instance.transform.position);
+
+        if(distanceToPlayer <= _stats.AttackRange && _attackCooldownDelta <= 0)
+        {
+            _attackCooldownDelta = AttackDuration;
+
+            PlayerStats playerStats = Player.Instance.GetComponent<PlayerStats>();
+            playerStats.TakeDamage(15);
+
+            AnimatorController.SetTrigger("TriggerAttack");
+        }
+        else
+        {
+            _attackCooldownDelta -= Time.deltaTime;
+        }
     }
 }
